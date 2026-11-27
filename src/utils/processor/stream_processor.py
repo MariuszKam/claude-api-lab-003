@@ -7,10 +7,11 @@ def process_stream(events: list[dict]) -> dict:
     for event in events:
         if event["type"] == "content_block_delta":
             result["text"] += event.get("delta", {}).get("text", "")
-            result["output_tokens"] += event.get("usage", {}).get("output_tokens", 0)
         elif event["type"] == "message_delta":
             result["stop_reason"] = event.get("delta", {}).get("stop_reason")
             result["output_tokens"] += event.get("usage", {}).get("output_tokens", 0)
+        elif event["type"] == "message_stop":
+            result["completed"] = True
 
     return result
 
