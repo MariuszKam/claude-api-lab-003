@@ -1,4 +1,22 @@
-.venv*/
+
+# Virtual environment
+.venv/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Packaging and build artifacts
+*.egg-info/
+build/
+dist/
+
+# Development tools cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
